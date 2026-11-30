@@ -25,9 +25,18 @@ MeshCore observer coverage app that generates test codes, watches MQTT observer 
 
 ### Boston Analyzer
 
-Packet analyzer for Boston Mesh traffic with a 30-minute live window.
+Our CoreScope packet analyzer for Boston Mesh traffic with a 30-minute live window.
 
 - https://analyzer.bostonme.sh/#/packets?timeWindow=30
+
+#### NodeScope mobile app
+
+[NodeScope](https://nodescope.app/) is an independent iOS and Android app for viewing CoreScope-compatible MeshCore analyzers. **Greater Boston Mesh** is now listed as one of its community sources, so you can view our analyzer's data in the app.
+
+Open **Settings** in NodeScope, choose **Greater Boston Mesh** as the analyzer source, then open the map or packet feed.
+
+- App details and downloads: https://nodescope.app/
+- Connection guide: https://nodescope.app/support/#connect
 
 ### MQTT
 
