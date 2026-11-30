@@ -2,6 +2,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Admonition from '@theme/Admonition';
 
 import Heading from '@theme/Heading';
 import styles from './index.module.css';
@@ -37,7 +38,7 @@ export default function Home() {
             <Link
               className="button button--secondary button--lg"
               to="#map-section">
-              View Map
+              Service Status
             </Link>
             <Link
               className="button button--secondary button--lg"
@@ -59,27 +60,13 @@ export default function Home() {
         </section>
 
 
-        <section className="map-section">
-          <div className="container">
-            <Heading as="h2" id="map-section"><a href="https://malla.bostonme.sh/map?sidebar-collapsed=true" target="_blank" rel="noopener noreferrer">Meshtastic Malla</a></Heading>
-            <iframe id="meshcore-map-iframe" src="https://malla.bostonme.sh/map?sidebar-collapsed=true" title="meshtastic-malla" width="100%" height="600"></iframe>
-          </div>
-        </section>
-
-
         <section id="services" className="services light-bg">
           <div className="container">
-            <h2><Link to="/docs/boston-mesh-services">Meshtastic Hosted Services</Link></h2>
-            <div className="contact-grid">
-              <div className="contact-card">
-                <h3><a href="https://malla.bostonme.sh/?sidebar-collapsed=true" target="_blank" rel="noopener noreferrer">Meshtastic Malla</a></h3>
-                <p>Boston-hosted Meshtastic viewer built from local MQTT data so you can quickly check nodes, messages, and network activity.</p>
-              </div>
-              <div className="contact-card">
-                <h3><Link to="/docs/Meshtastic/meshtastic-mqtt">Meshtastic MQTT</Link></h3>
-                <p>Broker setup and connection guide for the Greater Boston Mesh Meshtastic MQTT service, including the local broker details.</p>
-              </div>
-            </div>
+            <Heading as="h2" id="map-section">Meshtastic services decommissioned</Heading>
+            <Admonition type="info" title="Service retirement">
+              <p>Following the community's migration to <strong>MeshCore</strong>, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been <strong>decommissioned</strong>. Greater Boston Mesh no longer hosts either service.</p>
+            </Admonition>
+            <p>Read the <Link to="/docs/Meshtastic/meshtastic-mqtt">decommissioning notice</Link>, or see our <Link to="/docs/boston-mesh-services#meshcore">current MeshCore services</Link>.</p>
           </div>
         </section>
 

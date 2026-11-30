@@ -64,6 +64,9 @@ the test iframe's standalone content at both parent URL forms, emitted mobile
 sizing CSS, and explicit table row groups for stable React hydration. Production
 builds also fail on unresolved anchors.
 
+The built-site regressions also check that retired Meshtastic services show their
+decommissioning notice without obsolete endpoints, setup instructions, or embeds.
+
 To inspect the generated production artifact locally:
 
 ```bash

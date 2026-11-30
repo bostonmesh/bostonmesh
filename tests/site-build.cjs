@@ -134,3 +134,34 @@ test('Meshtastic table groups rows explicitly for stable React hydration', async
       'direct table rows hydrate differently after browser HTML parsing; use tbody');
   }
 });
+
+for (const route of ['/meshtastic', '/docs/boston-mesh-services', '/docs/Meshtastic/meshtastic-mqtt']) {
+  test(`retired Meshtastic services are clearly marked on ${route}`, async () => {
+    const response = await fetch(origin + route);
+    assert.equal(response.status, 200, 'existing service URLs must remain usable');
+    const html = await response.text();
+    const nodes = elements(html);
+    function textOf(node) {
+      if (node.nodeName === '#text') return node.value;
+      return (node.childNodes || []).map(textOf).join(' ');
+    }
+    const text = textOf(nodes.find(node => node.tagName === 'main')).replace(/\s+/g, ' ');
+    assert.ok(/decommissioned/i.test(text) && /several months/i.test(text) && /MeshCore/.test(text),
+      'the retirement notice must explain the MeshCore migration and months of inactivity');
+    assert.ok(!html.includes('mqttmt01.bostonme.sh') && !html.includes('malla.bostonme.sh'),
+      'retired endpoints must not remain in rendered pages');
+    assert.ok(!/MQTT > (?:Username|Password)|Recommended Node Settings|Use this broker:/i.test(text),
+      'obsolete connection instructions and credential fields must be removed');
+    if (route === '/meshtastic') {
+      assert.equal(nodes.filter(node => node.tagName === 'iframe').length, 0,
+        'the retired Malla map must not remain embedded');
+      const statusLink = nodes.find(node => node.tagName === 'a' && attribute(node, 'href') === '#map-section');
+      assert.equal(textOf(statusLink).trim(), 'Service Status');
+      assert.ok(/Meshtastic Radio Settings/.test(text), 'general radio documentation must remain');
+    }
+    if (route === '/docs/boston-mesh-services') {
+      assert.ok(html.includes('mqttmc01.bostonme.sh'), 'active MeshCore MQTT must remain');
+      assert.ok(html.includes('https://nodescope.app/'), 'NodeScope must remain listed');
+    }
+  });
+}

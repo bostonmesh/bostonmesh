@@ -52,16 +52,19 @@ Made by local resident [Yellowcooln](https://github.com/yellowcooln).
 
 ## Meshtastic
 
+:::info Meshtastic services decommissioned
+
+Following the community's migration to **MeshCore**, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been **decommissioned**. Greater Boston Mesh no longer hosts either service.
+
+:::
+
 ### Meshtastic Malla
 
-Malla is a web analyzer for Meshtastic networks based on MQTT data.
-
-- Malla host: https://malla.bostonme.sh/
+**Decommissioned.** The former Boston-hosted Malla map is no longer hosted.
 
 ### MQTT
 
-- MQTT broker: `mqttmt01.bostonme.sh` (MQTT, port `1883`)
-- Meshtastic MQTT setup: https://bostonme.sh/docs/Meshtastic/meshtastic-mqtt
+**Decommissioned.** The local Meshtastic MQTT broker is no longer hosted. See the [decommissioning notice](/docs/Meshtastic/meshtastic-mqtt).
 
 ## Notes
 
