@@ -147,9 +147,20 @@ for (const route of ['/meshtastic', '/docs/boston-mesh-services', '/docs/Meshtas
     }
     const text = textOf(nodes.find(node => node.tagName === 'main')).replace(/\s+/g, ' ');
     assert.ok(!/:::info/.test(text), 'retirement notices must not expose unrendered directive markers');
-    assert.ok(nodes.some(node => (node.tagName === 'blockquote' ||
+    const notice = nodes.find(node => (node.tagName === 'blockquote' ||
       (attribute(node, 'class') || '').split(/\s+/).includes('alert')) &&
-      /decommissioned/i.test(textOf(node))), 'retirement text must render inside its notice container');
+      /decommissioned/i.test(textOf(node)));
+    assert.ok(notice, 'retirement text must render inside its notice container');
+    const request = nodes.find(node => node.tagName === 'p' &&
+      /If you'd like to see the Meshtastic MQTT service or Malla map return/.test(textOf(node)));
+    assert.ok(request, 'the retirement notice must invite requests to bring either service back');
+    let parent = request;
+    while (parent && parent !== notice) parent = parent.parentNode;
+    assert.ok(parent === notice, 'the request invitation must be part of the retirement notice');
+    for (const href of ['https://discord.gg/MUVASVEEES', 'https://github.com/bostonmesh/bostonmesh/issues']) {
+      assert.ok(request.childNodes.some(node => node.tagName === 'a' && attribute(node, 'href') === href),
+        `the invitation must link directly to ${href}`);
+    }
     assert.ok(/decommissioned/i.test(text) && /several months/i.test(text) && /MeshCore/.test(text),
       'the retirement notice must explain the MeshCore migration and months of inactivity');
     assert.ok(!html.includes('mqttmt01.bostonme.sh') && !html.includes('malla.bostonme.sh'),

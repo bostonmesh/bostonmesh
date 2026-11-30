@@ -55,6 +55,8 @@ Made by local resident [Yellowcooln](https://github.com/yellowcooln).
 > **Meshtastic services decommissioned**
 >
 > Following the community's migration to **MeshCore**, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been **decommissioned**. Greater Boston Mesh no longer hosts either service.
+>
+> If you'd like to see the Meshtastic MQTT service or Malla map return, request it on our [Discord](https://discord.gg/MUVASVEEES) or [open a GitHub issue](https://github.com/bostonmesh/bostonmesh/issues).
 
 ### Meshtastic Malla
 

@@ -65,6 +65,7 @@ export default function Home() {
             <Heading as="h2" id="map-section">Meshtastic services decommissioned</Heading>
             <Admonition type="info" title="Service retirement">
               <p>Following the community's migration to <strong>MeshCore</strong>, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been <strong>decommissioned</strong>. Greater Boston Mesh no longer hosts either service.</p>
+              <p>If you'd like to see the Meshtastic MQTT service or Malla map return, request it on our <Link to="https://discord.gg/MUVASVEEES">Discord</Link> or <Link to="https://github.com/bostonmesh/bostonmesh/issues">open a GitHub issue</Link>.</p>
             </Admonition>
             <p>Read the <Link to="/docs/Meshtastic/meshtastic-mqtt">decommissioning notice</Link>, or see our <Link to="/docs/boston-mesh-services#meshcore">current MeshCore services</Link>.</p>
           </div>
