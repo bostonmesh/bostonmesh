@@ -31,3 +31,59 @@ npm run start
 ```
 
 This starts the local development server at `http://localhost:3000` with hot reload.
+
+## Runtime and verification
+
+Use the supported Node.js 24 LTS line selected in `.nvmrc`. With nvm:
+
+```bash
+nvm install
+nvm use
+npm ci
+npm test
+npm run audit:security
+npm run build
+```
+
+`npm test` exercises the dependency compatibility boundaries used by Docusaurus:
+worker-pool filename isolation and CommonJS worker data, CSS-minifier worker
+serialization, Webpack copy caching, and SockJS UUID/WebSocket handling.
+`npm run audit:security` checks the complete installed dependency tree, including
+build tools, and fails on reported moderate-or-higher vulnerabilities. An audit
+result describes the advisory feed at that time, not a guarantee of zero risk.
+
+To inspect the generated production artifact locally:
+
+```bash
+npm run serve -- --host 127.0.0.1 --port 3000
+```
+
+### Security compatibility overrides
+
+The manifest contains narrowly scoped overrides until supported parent releases
+adopt the fixed packages:
+
+- `@docusaurus/core` uses Tinypool 2.2+ for the worker-option prototype-pollution
+  fixes. Docusaurus still declares the older 1.x range.
+- CopyWebpackPlugin 11 and CSS-minimizer-webpack-plugin 5 use
+  serialize-javascript 7.1.4+ for serialization security fixes and compatible
+  function serialization.
+- SockJS 0.3.24 uses UUID 11.1.1+, the patched CommonJS-capable release line.
+  UUID 12+ removes CommonJS support and is not forced into this consumer.
+
+These are tested compatibility exceptions, not upstream-parent support claims.
+Re-run the regressions and a real production build when changing them. Remove an
+override once a supported parent update supplies an appropriate fixed dependency.
+
+### Automated checks and Dependabot
+
+The test workflow checks pushes to `dev` and pull requests targeting `dev` or
+`main`. It runs the compatibility regressions, dependency audit, and site build;
+production deployment remains restricted to pushes to `main`.
+
+`.github/dependabot.yml` proposes weekly npm and GitHub Actions updates targeting
+`dev`, grouping the coupled Docusaurus and React packages. GitHub reads this
+configuration from the default branch (`main`): a dev-only copy stages the policy
+but does not activate scheduled update PRs. Dependabot security alerts and
+security-update PRs are separate repository features associated with the default
+branch; a clean dev audit does not clear findings against an older main lockfile.
