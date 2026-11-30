@@ -60,8 +60,9 @@ result describes the advisory feed at that time, not a guarantee of zero risk.
 
 After a build, `npm run test:site` starts the real Docusaurus static server on an
 ephemeral loopback port. It checks both protocol pages' unique heading anchors,
-the test iframe's standalone content at both parent URL forms, and the emitted
-fluid mobile hero CSS. Production builds also fail on unresolved anchors.
+the test iframe's standalone content at both parent URL forms, emitted mobile
+sizing CSS, and explicit table row groups for stable React hydration. Production
+builds also fail on unresolved anchors.
 
 To inspect the generated production artifact locally:
 

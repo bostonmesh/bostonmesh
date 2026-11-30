@@ -113,3 +113,24 @@ test('production CSS contains fluid mobile hero typography', async () => {
   assert.ok(/\.intro\{[^}]*padding:3rem 0(?:;|\})/.test(styles.join('\n')),
     'mobile intro must not add a second set of side gutters around its container');
 });
+
+test('Meshtastic table groups rows explicitly for stable React hydration', async () => {
+  const source = await fs.readFile('src/pages/meshtastic.js', 'utf8');
+  const ast = require('@swc/core').parseSync(source, {syntax: 'ecmascript', jsx: true});
+  const tables = [];
+  const tag = node => node?.type === 'JSXElement' ? node.opening.name.value : undefined;
+  function walk(node) {
+    if (!node || typeof node !== 'object') return;
+    if (tag(node) === 'table') tables.push(node);
+    for (const value of Object.values(node)) {
+      if (Array.isArray(value)) value.forEach(walk);
+      else if (value && typeof value === 'object') walk(value);
+    }
+  }
+  walk(ast);
+  assert.ok(tables.length > 0, 'radio settings must retain their table');
+  for (const table of tables) {
+    assert.equal(table.children.filter(child => tag(child) === 'tr').length, 0,
+      'direct table rows hydrate differently after browser HTML parsing; use tbody');
+  }
+});

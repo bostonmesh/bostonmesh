@@ -93,6 +93,7 @@ export default function Home() {
                 <h3>Meshtastic Radio Settings</h3>
                 <div className="radio-settings-table">
                 <table>
+                  <tbody>
                   <tr>
                     <td><strong>Region:</strong></td>
                     <td>United States</td>
@@ -113,6 +114,7 @@ export default function Home() {
                     <td><strong>Coding Rate:</strong></td>
                     <td>4</td>
                   </tr>
+                  </tbody>
                 </table>
                 </div>
               </div>
