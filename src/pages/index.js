@@ -29,7 +29,7 @@ export default function Home() {
       description="Greater Boston Area Mesh Network">
       <HomepageHeader />
       <main>
-        <section className="light-bg">
+        <section className="intro light-bg">
           <div className="container">
             <h2>What is the Greater Boston Mesh?</h2>
             <div className="about-description">

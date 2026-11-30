@@ -41,3 +41,5 @@ jobs:
         run: npm run audit:security
       - name: Test build website
         run: npm run build
+      - name: Built-site regressions
+        run: npm run test:site

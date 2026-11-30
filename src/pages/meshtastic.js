@@ -59,9 +59,9 @@ export default function Home() {
         </section>
 
 
-        <section id="map-section" className="map-section">
+        <section className="map-section">
           <div className="container">
-            <h2><a href="https://malla.bostonme.sh/map?sidebar-collapsed=true" target="_blank" rel="noopener noreferrer">Meshtastic Malla</a></h2>
+            <Heading as="h2" id="map-section"><a href="https://malla.bostonme.sh/map?sidebar-collapsed=true" target="_blank" rel="noopener noreferrer">Meshtastic Malla</a></Heading>
             <iframe id="meshcore-map-iframe" src="https://malla.bostonme.sh/map?sidebar-collapsed=true" title="meshtastic-malla" width="100%" height="600"></iframe>
           </div>
         </section>
@@ -85,9 +85,9 @@ export default function Home() {
 
 
         {/* Contact Section */}
-        <section id="contact" className="contact light-bg">
+        <section className="contact light-bg">
           <div className="container">
-            <h2>Join the Network</h2>
+            <Heading as="h2" id="contact">Join the Network</Heading>
             <div className="contact-grid">
               <div className="contact-card">
                 <h3>Meshtastic Radio Settings</h3>

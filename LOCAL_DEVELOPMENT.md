@@ -48,6 +48,7 @@ rm -- "$install_config"
 npm test
 npm run audit:security
 npm run build
+npm run test:site
 ```
 
 `npm test` exercises the dependency compatibility boundaries used by Docusaurus:
@@ -56,6 +57,11 @@ serialization, Webpack copy caching, and SockJS UUID/WebSocket handling.
 `npm run audit:security` checks the complete installed dependency tree, including
 build tools, and fails on reported moderate-or-higher vulnerabilities. An audit
 result describes the advisory feed at that time, not a guarantee of zero risk.
+
+After a build, `npm run test:site` starts the real Docusaurus static server on an
+ephemeral loopback port. It checks both protocol pages' unique heading anchors,
+the test iframe's standalone content at both parent URL forms, and the emitted
+fluid mobile hero CSS. Production builds also fail on unresolved anchors.
 
 To inspect the generated production artifact locally:
 
@@ -83,8 +89,9 @@ override once a supported parent update supplies an appropriate fixed dependency
 ### Automated checks and Dependabot
 
 The test workflow checks pushes to `dev` and pull requests targeting `dev` or
-`main`. It runs the compatibility regressions, dependency audit, and site build;
-production deployment remains restricted to pushes to `main`.
+`main`. It runs the compatibility regressions, dependency audit, site build, and
+built-site regressions. Production deployment remains restricted to pushes to
+`main`.
 
 `.github/dependabot.yml` proposes weekly npm and GitHub Actions updates targeting
 `dev`, grouping the coupled Docusaurus and React packages. GitHub reads this

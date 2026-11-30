@@ -58,9 +58,9 @@ export default function Home() {
         </section>
 
 
-        <section id="map-section" className="map-section">
+        <section className="map-section">
           <div className="container">
-            <h2><a href="https://live.bostonme.sh/" target="_blank" rel="noopener noreferrer">Live Packet Map</a></h2>
+            <Heading as="h2" id="map-section"><a href="https://live.bostonme.sh/" target="_blank" rel="noopener noreferrer">Live Packet Map</a></Heading>
             <iframe id="meshcore-map-iframe" src="https://live.bostonme.sh/?lat=42.34228&lon=-71.58688&zoom=9&layer=dark&history=off&heat=off&labels=off&nodes=on&legend=off&menu=on&units=mi&history_filter=0" title="meshcore-live-packet-map" width="100%" height="600"></iframe>
           </div>
         </section>
@@ -92,9 +92,9 @@ export default function Home() {
 
 
         {/* Contact Section */}
-        <section id="contact" className="contact light-bg">
+        <section className="contact light-bg">
           <div className="container">
-            <h2>Join the Network</h2>
+            <Heading as="h2" id="contact">Join the Network</Heading>
             <div className="contact-grid">
               {/* MeshCore */}
               <div className="contact-card">
