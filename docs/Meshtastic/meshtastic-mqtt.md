@@ -6,11 +6,9 @@ sidebar_label: Meshtastic MQTT (Retired)
 
 # Meshtastic MQTT (Decommissioned)
 
-:::info Meshtastic services decommissioned
-
-Following the community's migration to **MeshCore**, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been **decommissioned**. Greater Boston Mesh no longer hosts either service.
-
-:::
+> **Meshtastic services decommissioned**
+>
+> Following the community's migration to **MeshCore**, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been **decommissioned**. Greater Boston Mesh no longer hosts either service.
 
 The former broker connection details, credentials, and uplink instructions have been removed because they no longer apply.
 

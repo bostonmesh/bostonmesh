@@ -52,11 +52,9 @@ Made by local resident [Yellowcooln](https://github.com/yellowcooln).
 
 ## Meshtastic
 
-:::info Meshtastic services decommissioned
-
-Following the community's migration to **MeshCore**, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been **decommissioned**. Greater Boston Mesh no longer hosts either service.
-
-:::
+> **Meshtastic services decommissioned**
+>
+> Following the community's migration to **MeshCore**, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been **decommissioned**. Greater Boston Mesh no longer hosts either service.
 
 ### Meshtastic Malla
 

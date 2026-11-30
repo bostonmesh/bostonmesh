@@ -146,6 +146,10 @@ for (const route of ['/meshtastic', '/docs/boston-mesh-services', '/docs/Meshtas
       return (node.childNodes || []).map(textOf).join(' ');
     }
     const text = textOf(nodes.find(node => node.tagName === 'main')).replace(/\s+/g, ' ');
+    assert.ok(!/:::info/.test(text), 'retirement notices must not expose unrendered directive markers');
+    assert.ok(nodes.some(node => (node.tagName === 'blockquote' ||
+      (attribute(node, 'class') || '').split(/\s+/).includes('alert')) &&
+      /decommissioned/i.test(textOf(node))), 'retirement text must render inside its notice container');
     assert.ok(/decommissioned/i.test(text) && /several months/i.test(text) && /MeshCore/.test(text),
       'the retirement notice must explain the MeshCore migration and months of inactivity');
     assert.ok(!html.includes('mqttmt01.bostonme.sh') && !html.includes('malla.bostonme.sh'),
