@@ -27,7 +27,14 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Keep reviewed hook approval in an isolated user config, not global state.
+        env:
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/bostonmesh-install.npmrc
+        run: |
+          printf '%s\n' \
+            'allow-scripts=@parcel/watcher,@swc/core,core-js,fsevents' \
+            'strict-allow-scripts=true' > "$NPM_CONFIG_USERCONFIG"
+          npm ci --foreground-scripts
       - name: Dependency compatibility regressions
         run: npm test
       - name: Audit known dependency vulnerabilities

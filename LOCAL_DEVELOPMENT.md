@@ -39,7 +39,12 @@ Use the supported Node.js 24 LTS line selected in `.nvmrc`. With nvm:
 ```bash
 nvm install
 nvm use
-npm ci
+install_config="$(mktemp)"
+printf '%s\n' \
+  'allow-scripts=@parcel/watcher,@swc/core,core-js,fsevents' \
+  'strict-allow-scripts=true' > "$install_config"
+NPM_CONFIG_USERCONFIG="$install_config" npm ci --foreground-scripts
+rm -- "$install_config"
 npm test
 npm run audit:security
 npm run build
