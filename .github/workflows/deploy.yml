@@ -12,23 +12,34 @@ jobs:
     name: Build Docusaurus
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        # Keep reviewed hook approval in an isolated user config, not global state.
+        env:
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/bostonmesh-install.npmrc
+        run: |
+          printf '%s\n' \
+            'allow-scripts=@parcel/watcher,@swc/core,core-js,fsevents' \
+            'strict-allow-scripts=true' > "$NPM_CONFIG_USERCONFIG"
+          npm ci --foreground-scripts
       - name: Build website
         run: npm run build
+      - name: Built-site regressions
+        run: npm run test:site
 
       - name: Upload Build Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build
+          # Preserve the .nojekyll marker copied from static/.
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages
@@ -48,4 +59,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

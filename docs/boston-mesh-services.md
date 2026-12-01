@@ -25,9 +25,18 @@ MeshCore observer coverage app that generates test codes, watches MQTT observer 
 
 ### Boston Analyzer
 
-Packet analyzer for Boston Mesh traffic with a 30-minute live window.
+Our CoreScope packet analyzer for Boston Mesh traffic with a 30-minute live window.
 
 - https://analyzer.bostonme.sh/#/packets?timeWindow=30
+
+#### NodeScope mobile app
+
+[NodeScope](https://nodescope.app/) is an independent iOS and Android app for viewing CoreScope-compatible MeshCore analyzers. **Greater Boston Mesh** is now listed as one of its community sources, so you can view our analyzer's data in the app.
+
+Open **Settings** in NodeScope, choose **Greater Boston Mesh** as the analyzer source, then open the map or packet feed.
+
+- App details and downloads: https://nodescope.app/
+- Connection guide: https://nodescope.app/support/#connect
 
 ### MQTT
 
@@ -43,16 +52,19 @@ Made by local resident [Yellowcooln](https://github.com/yellowcooln).
 
 ## Meshtastic
 
+> **Meshtastic services decommissioned**
+>
+> Following the community's migration to **MeshCore**, our Meshtastic MQTT service had not been used for several months. The Meshtastic MQTT broker and Malla map have therefore been **decommissioned**. Greater Boston Mesh no longer hosts either service.
+>
+> If you'd like to see the Meshtastic MQTT service or Malla map return, request it on our [Discord](https://discord.gg/MUVASVEEES) or [open a GitHub issue](https://github.com/bostonmesh/bostonmesh/issues).
+
 ### Meshtastic Malla
 
-Malla is a web analyzer for Meshtastic networks based on MQTT data.
-
-- Malla host: https://malla.bostonme.sh/
+**Decommissioned.** The former Boston-hosted Malla map is no longer hosted.
 
 ### MQTT
 
-- MQTT broker: `mqttmt01.bostonme.sh` (MQTT, port `1883`)
-- Meshtastic MQTT setup: https://bostonme.sh/docs/Meshtastic/meshtastic-mqtt
+**Decommissioned.** The local Meshtastic MQTT broker is no longer hosted. See the [decommissioning notice](/docs/Meshtastic/meshtastic-mqtt).
 
 ## Notes
 

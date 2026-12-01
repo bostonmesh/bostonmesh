@@ -58,6 +58,8 @@ Our packet analyzer gives a live local view into Boston Mesh traffic and recent 
 
 - Boston Analyzer: https://analyzer.bostonme.sh/#/packets?timeWindow=30
 
+For a mobile view, [NodeScope](https://nodescope.app/) includes **Greater Boston Mesh** in its community sources. See the [NodeScope connection details](/docs/boston-mesh-services#nodescope-mobile-app).
+
 ### MeshCore Health Check
 
 This service generates test codes, watches observer receipts, and helps verify whether your node is getting out into the wider network.
