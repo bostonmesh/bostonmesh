@@ -85,6 +85,13 @@ adopt the fixed packages:
   function serialization.
 - SockJS 0.3.24 uses UUID 11.1.1+, the patched CommonJS-capable release line.
   UUID 12+ removes CommonJS support and is not forced into this consumer.
+- WebSocket-driver uses the reviewed 0.8.3+ patch line to fix the published
+  handshake, frame-parsing and buffering advisories. SockJS 0.3.24 still requests
+  the vulnerable 0.7.x line, so npm cannot resolve this fix automatically. The
+  override applies to both SockJS and its Faye WebSocket consumer. Obsolete
+  draft-75/76 protocols remain disabled by the patched driver's default;
+  modern RFC6455 WebSocket echo, early-frame handling and dev-server startup
+  are verified without enabling the old protocols or suppressing the audit.
 
 These are tested compatibility exceptions, not upstream-parent support claims.
 Re-run the regressions and a real production build when changing them. Remove an

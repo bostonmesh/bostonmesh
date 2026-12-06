@@ -130,6 +130,71 @@ test('SockJS retains the CommonJS UUID v4 interface', () => {
   assert.ok(ids.every(id => validate(id) && version(id) === 4));
 });
 
+test('SockJS consumers resolve a patched WebSocket driver', () => {
+  const semver = coreRequire('semver');
+  const fayeRequire = createRequire(sockjsRequire.resolve('faye-websocket/package.json'));
+  for (const consumer of [sockjsRequire, fayeRequire]) {
+    const {version} = consumer('websocket-driver/package.json');
+    assert.ok(semver.satisfies(version, '>=0.8.3 <0.9.0'), `Unreviewed WebSocket driver: ${version}`);
+  }
+});
+
+test('WebSocket driver buffers an early client frame until the handshake starts', () => {
+  const Driver = sockjsRequire('websocket-driver');
+  const driver = Driver.http({
+    method: 'GET',
+    url: '/sock/websocket',
+    headers: {
+      host: 'localhost',
+      connection: 'Upgrade',
+      upgrade: 'websocket',
+      'sec-websocket-key': 'dGhlIHNhbXBsZSBub25jZQ==',
+      'sec-websocket-version': '13',
+    },
+    connection: {encrypted: false},
+  }, {maxLength: 64});
+  const messages = [];
+  const errors = [];
+  driver.on('message', event => messages.push(event.data));
+  driver.on('error', error => errors.push(error));
+  driver.io.on('data', () => {});
+
+  // A complete masked RFC6455 text frame can arrive in the HTTP upgrade head.
+  assert.doesNotThrow(
+    () => driver.io.write(Buffer.from([0x81, 0x82, 0, 0, 0, 0, 0x48, 0x69])),
+    'A client frame in the upgrade head must not crash before the handshake starts',
+  );
+  assert.deepEqual(messages, []);
+  assert.equal(driver.start(), true);
+  assert.deepEqual(messages, ['Hi']);
+  assert.deepEqual(errors, []);
+  driver.close();
+});
+
+test('WebSocket driver rejects obsolete draft handshakes by default', () => {
+  const Driver = sockjsRequire('websocket-driver');
+  const driver = Driver.http({
+    method: 'GET',
+    url: '/sock/websocket',
+    headers: {
+      host: 'localhost',
+      connection: 'Upgrade',
+      upgrade: 'websocket',
+      origin: 'http://localhost',
+    },
+    connection: {encrypted: false},
+  }, {});
+  let opened = false;
+  let handshakeError;
+  driver.on('open', () => { opened = true; });
+  driver.on('error', error => { handshakeError = error; });
+  driver.io.on('data', () => {});
+
+  assert.equal(driver.start(), false, 'Legacy WebSocket drafts must not be enabled implicitly');
+  assert.equal(opened, false);
+  assert.ok(handshakeError instanceof Error);
+});
+
 test('SockJS echoes over real WebSockets with distinct valid connection IDs', {timeout: 15000}, async () => {
   const sockjs = devServerRequire('sockjs');
   const {validate, version} = sockjsRequire('uuid');
