@@ -28,11 +28,11 @@ This is the broker's upload allowlist, not a list of active feeds or MeshCore RF
 
 ## Connecting an observer
 
-To upload to the Greater Boston Mesh MQTT server, you can use the same LetsMesh onboarding flow and choose to add another/custom broker when prompted in the install script:
+Our recommended observer software is the dedicated **[MQTT Observer Firmware](https://observer.gessaman.com/)**, which includes the **`bostonmesh`** broker preset.
 
-- LetsMesh Add Observer: https://analyzer.letsmesh.net/observer/onboard
+For the step-by-step firmware setup, including uploading to both Boston MQTT and MeshMapper, use the **[Observer Firmware how-to](meshcore-letsmesh-observer.md)**.
 
-Or use the direct GitHub tools below.
+Other observer software is available for setups that use a separate host, companion firmware, or Home Assistant:
 
 - [MeshCore-to-MQTT (Repeater/Room Server):](https://github.com/Cisien/meshcoretomqtt)
 - [MeshCore Packet Capture (Companion):](https://github.com/agessaman/meshcore-packet-capture)

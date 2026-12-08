@@ -1,44 +1,53 @@
 ---
 id: meshcore-letsmesh-observer
-title: MeshCore LetsMesh Observer
-sidebar_label: LetsMesh Observer
+title: "Observer Firmware: Boston MQTT + MeshMapper"
+sidebar_label: Observer Firmware How-To
 ---
 
-# MeshCore LetsMesh Observer
+# Observer Firmware: Boston MQTT + MeshMapper
 
-LetsMesh analyzer: https://analyzer.letsmesh.net/
+Use **Observer Firmware** to send the packets your radio hears to **Boston MQTT** and **MeshMapper**. Setup is done in the browser; you do not need a separate computer running an uploader.
 
-## What Is LetsMesh?
+For broker details, accepted IATA codes, or other observer software, see the [MeshCore MQTT page](meshcore-mqtt.md).
 
-LetsMesh is a packet analyzer and observer network for MeshCore. It collects packet reports from observer nodes to help communities understand coverage, routing quality, and overall network behavior.
+## 1. Flash the Firmware
 
-## What Does an Observer Do?
+1. Connect your supported board with a **USB data cable**.
+2. Open the **[Observer Firmware flasher](https://observer.gessaman.com/)** and choose your board.
+3. Choose **Repeater** (recommended). Choose **Room Server** only if you also want the node to host a chat room.
+4. Select the current release — the version **without `-dev`** — then click **Flash!**, grant serial access, and wait for **Flashing complete**.
 
-An observer is an MQTT-connected MeshCore node that reports packets it hears to LetsMesh. Observers can be repeater, room server, or companion setups depending on your node type.
+Flashing requires **Chrome or Edge**. Chrome on Android can also flash over USB; Safari cannot.
 
-## Boston Observer Status
+> **Updating an existing observer?** Leave **Erase device** unchecked to preserve its identity and settings.
 
-You can view active observers for Greater Boston here:
+## 2. Configure Your Observer
 
-- https://analyzer.letsmesh.net/status/observers?region=BOS
+Click **Console** in the flasher's header. Replace the example name and Wi-Fi values below with your own; **do not wrap Wi-Fi values in quotes**.
 
-## Set Up an Observer
+This example uses the [Greater Boston Mesh radio settings](meshcore-getting-started.md#greater-boston-mesh-conventions-and-guidance) and the **`BOS`** region code:
 
-To set up your own observer, follow the LetsMesh onboarding instructions:
+```text
+set radio 910.525,62.5,7,5
+set tx 22
+set name BostonObserver
+set mqtt.iata BOS
+set wifi.ssid YourWiFiNetwork
+set wifi.pwd YourWiFiPassword
+set mqtt1.preset bostonmesh
+set mqtt2.preset meshmapper
+reboot
+```
 
-- https://analyzer.letsmesh.net/observer/onboard
+**Slot 1** uses Boston MQTT; **slot 2** uses MeshMapper. The presets supply the broker addresses, transport, and authentication settings — no custom broker credentials are needed.
 
-## Also Upload to Boston MQTT
+Outside Boston, use your local mesh's radio settings and check both [Boston MQTT's accepted codes](meshcore-mqtt.md#allowed-iata-codes) and your [MeshMapper region](https://wiki.meshmapper.net/mqtt-firmware/) before replacing `BOS`.
 
-If you are already uploading to LetsMesh, you might as well also upload to the Greater Boston Mesh MQTT server to help improve local visibility and our live map.
+## 3. Check That It Is Working
 
-When your setup asks about additional/custom brokers, choose **yes** and add Boston MQTT.
+After reboot, reconnect to **Console** and run `get mqtt.status`. Confirm that both broker slots connect, then check your observer at each destination:
 
-- Boston MQTT setup doc: https://bostonme.sh/docs/MeshCore/meshcore-mqtt
-You can view the local [Live Map](https://live.bostonme.sh/) once your uploads are flowing.
+- **Boston MQTT:** find your node and its recent activity in the [MQTT Dashboard](https://mcmqttdashboard.bostonme.sh/) or [Boston CoreScope observer list](https://analyzer.bostonme.sh/#/observers).
+- **MeshMapper:** open the [Boston map](https://bos.meshmapper.net/), then **Region → Observers**. Once MeshMapper receives packets, look for your observer with the MeshMapper broker badge.
 
-## MeshMapper + Wardriving
-
-MeshMapper for Boston runs off LetsMesh observer data. For MeshMapper links and wardriving details, see:
-
-- https://bostonme.sh/docs/MeshCore/meshcore-wardrive
+For additional settings and troubleshooting, see the [Observer Firmware documentation](https://observer.gessaman.com/docs) and [MeshMapper's firmware guide](https://wiki.meshmapper.net/mqtt-firmware/).
