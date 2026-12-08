@@ -28,7 +28,7 @@ This is the broker's upload allowlist, not a list of active feeds or MeshCore RF
 
 ## Connecting an observer
 
-Our recommended observer software is the dedicated **[MQTT Observer Firmware](https://observer.gessaman.com/?config=mqtt-observer)**, which includes the **`bostonmesh`** broker preset.
+Our recommended observer software is the dedicated **[MQTT Observer Firmware](https://observer.gessaman.com/)**, which includes the **`bostonmesh`** broker preset.
 
 For the step-by-step firmware setup, including uploading to both Boston MQTT and MeshMapper, use the **[Observer Firmware how-to](meshcore-letsmesh-observer.md)**.
 
