@@ -1,44 +1,104 @@
 ---
 id: meshcore-letsmesh-observer
-title: MeshCore LetsMesh Observer
-sidebar_label: LetsMesh Observer
+title: "Observer Firmware: Boston MQTT + MeshMapper"
+sidebar_label: Observer Firmware How-To
 ---
 
-# MeshCore LetsMesh Observer
+# Observer Firmware: Boston MQTT + MeshMapper
 
-LetsMesh analyzer: https://analyzer.letsmesh.net/
+This guide uses the dedicated **MQTT Observer Firmware** to upload the packets your radio hears to **Boston MQTT** and **MeshMapper**. It does not require a separate Raspberry Pi or computer running an uploader.
 
-## What Is LetsMesh?
+For broker settings, accepted uploader codes, or other observer software, see the [MeshCore MQTT page](meshcore-mqtt.md).
 
-LetsMesh is a packet analyzer and observer network for MeshCore. It collects packet reports from observer nodes to help communities understand coverage, routing quality, and overall network behavior.
+## Before You Start
 
-## What Does an Observer Do?
+You need:
 
-An observer is an MQTT-connected MeshCore node that reports packets it hears to LetsMesh. Observers can be repeater, room server, or companion setups depending on your node type.
+- A device supported by the [Observer Firmware flasher](https://observer.gessaman.com/?config=mqtt-observer), with Wi-Fi or a supported Ethernet connection.
+- Chrome or Edge for browser flashing, and a USB data connection to the radio.
+- A reliable network connection and radio settings that match the [Greater Boston Mesh conventions](meshcore-getting-started.md#greater-boston-mesh-conventions-and-guidance).
 
-## Boston Observer Status
+This setup uses **two secure MQTT connections**. Low-memory boards, especially classic ESP32 devices without PSRAM such as the Heltec V2, may not have enough memory to keep both connected. Check the firmware's [slots and memory limits](https://observer.gessaman.com/docs#slots-and-memory-limits) when choosing hardware.
 
-You can view active observers for Greater Boston here:
+## 1. Flash Observer Firmware
 
-- https://analyzer.letsmesh.net/status/observers?region=BOS
+Open the **[Observer Firmware flasher](https://observer.gessaman.com/?config=mqtt-observer)**, select **MQTT Observer Firmware**, select your exact device, and install the current production build.
 
-## Set Up an Observer
+Follow the flasher's device-specific instructions. Changing firmware or partition layouts can reset saved settings; do not select a full erase merely to update an existing observer.
 
-To set up your own observer, follow the LetsMesh onboarding instructions:
+## 2. Configure the Radio and Network
 
-- https://analyzer.letsmesh.net/observer/onboard
+Match the radio settings to the local mesh using the [Boston radio guidance](meshcore-getting-started.md#greater-boston-mesh-conventions-and-guidance). Do not copy another region's example radio settings from a firmware guide.
 
-## Also Upload to Boston MQTT
+Open the **Observer Firmware console**. USB serial uses **115200 baud**. These are device commands, not commands for your computer's shell.
 
-If you are already uploading to LetsMesh, you might as well also upload to the Greater Boston Mesh MQTT server to help improve local visibility and our live map.
+Replace the example name and Wi-Fi placeholders with your own values. Wi-Fi values are the rest of the line, so **do not wrap them in quotes**:
 
-When your setup asks about additional/custom brokers, choose **yes** and add Boston MQTT.
+```text
+set name BostonObserver
+set wifi.ssid YOUR_WIFI_NETWORK
+set wifi.pwd YOUR_WIFI_PASSWORD
+```
 
-- Boston MQTT setup doc: https://bostonme.sh/docs/MeshCore/meshcore-mqtt
-You can view the local [Live Map](https://live.bostonme.sh/) once your uploads are flowing.
+For a dedicated **receive-only** observer, use `set repeat off`. If the device also serves as an intentional repeater, review its forwarding role before changing that setting. MQTT reporting itself does not extend RF coverage.
 
-## MeshMapper + Wardriving
+## 3. Select Boston MQTT and MeshMapper
 
-MeshMapper for Boston runs off LetsMesh observer data. For MeshMapper links and wardriving details, see:
+Use the built-in presets rather than entering custom broker credentials:
 
-- https://bostonme.sh/docs/MeshCore/meshcore-wardrive
+- **Slot 1:** `bostonmesh` — Boston MQTT.
+- **Slot 2:** `meshmapper` — MeshMapper.
+- **Slots 3–6:** `none` — disabled.
+
+For the Boston example, both slots use **`BOS`**:
+
+```text
+set mqtt.iata BOS
+set mqtt1.iata
+set mqtt2.iata
+set mqtt1.preset bostonmesh
+set mqtt2.preset meshmapper
+set mqtt3.preset none
+set mqtt4.preset none
+set mqtt5.preset none
+set mqtt6.preset none
+set mqtt1.filter all
+set mqtt2.filter all
+set mqtt.status on
+set mqtt.packets on
+set mqtt.rx on
+set bridge.enabled on
+reboot
+```
+
+The bare `set mqtt1.iata` and `set mqtt2.iata` commands clear any saved per-slot IATA overrides so both slots follow `mqtt.iata`. The explicit presets replace any defaults in slots 1 and 2; disabling the unused slots prevents unintended additional upload destinations.
+
+The presets supply each broker's address, secure WebSocket transport, and JWT authentication settings. You do not need to copy a broker password or configure a custom broker.
+
+**Outside the Boston example:** use a code accepted by [Boston MQTT's allowlist](meshcore-mqtt.md#allowed-iata-codes) for slot 1, and your actual **MeshMapper region code** for slot 2. Those lists are not interchangeable. If they differ, set `mqtt1.iata` and `mqtt2.iata` separately as described in the firmware's [per-slot region-code documentation](https://observer.gessaman.com/docs#per-slot-region-codes).
+
+## 4. Verify Both Connections
+
+After reboot, reconnect to the console and run:
+
+```text
+get link.status
+get mqtt.status
+get mqtt1.diag
+get mqtt2.diag
+```
+
+Confirm that the network connection is up and **both** the `bostonmesh` and `meshmapper` slots connect.
+
+Then check the individual observer at each destination:
+
+- **Boston MQTT:** find your node in the [MQTT Dashboard](https://mcmqttdashboard.bostonme.sh/) or [Boston CoreScope observer list](https://analyzer.bostonme.sh/#/observers), and check its IATA code and recent activity. A green MQTT source indicator alone does not prove your own node is reporting.
+- **MeshMapper:** open the [Boston map](https://bos.meshmapper.net/), then **Region → Observers**. After MeshMapper receives packets, look for your observer with the MeshMapper broker badge.
+
+If only one destination connects, check that slot's diagnostic output and region code. Authentication can also fail when the device's clock is wrong. The [Observer Firmware documentation](https://observer.gessaman.com/docs) covers network, NTP, and MQTT troubleshooting.
+
+## Further Reading
+
+- [Boston MQTT details and accepted codes](meshcore-mqtt.md)
+- [MeshMapper native-firmware guide](https://wiki.meshmapper.net/mqtt-firmware/)
+- [MeshMapper + Wardriving](meshcore-wardrive.md) for the separate mobile mapping workflow
