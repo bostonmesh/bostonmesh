@@ -13,6 +13,14 @@ Our broker also uploads eligible, cryptographically verified repeater, room serv
 
 Uploads are handled by our broker, so observers already connected to it can keep using the settings below without configuring a separate MeshCore.io uploader. This integration shares node advertisements, not all MQTT traffic or chat messages.
 
+## MeshMapper
+
+We've added Boston MQTT as a regional source for MeshMapper. MeshMapper has read-only access to uploads for the [21 Massachusetts IATA codes](#allowed-iata-codes), but [each region subscribes only to its own codes](https://wiki.meshmapper.net/mqtt-main/#common-observer-questions).
+
+**Use `BOS` for a Greater Boston observer.** The green **MA** badge identifies our broker, not the code to enter on your radio.
+
+If you already upload to both Boston MQTT and MeshMapper, keep both presets enabled. To see which brokers have reported your observer, open **Region → Observers** on the [Boston map](https://bos.meshmapper.net/).
+
 ## Allowed IATA codes
 
 Our broker currently accepts observer uploads for **55 uploader/IATA codes**. The code is the `<IATA>` part of a topic such as `meshcore/<IATA>/<observer-id>/<message-type>`.
