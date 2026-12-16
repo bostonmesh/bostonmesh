@@ -53,7 +53,8 @@ npm run test:site
 
 `npm test` exercises the dependency compatibility boundaries used by Docusaurus:
 worker-pool filename isolation and CommonJS worker data, CSS-minifier worker
-serialization, Webpack copy caching, and SockJS UUID/WebSocket handling.
+serialization, Webpack copy caching, CSS selector parsing and SVG optimization,
+and SockJS UUID/WebSocket handling.
 `npm run audit:security` checks the complete installed dependency tree, including
 build tools, and fails on reported moderate-or-higher vulnerabilities. An audit
 result describes the advisory feed at that time, not a guarantee of zero risk.
@@ -83,6 +84,11 @@ adopt the fixed packages:
 - CopyWebpackPlugin 11 and CSS-minimizer-webpack-plugin 5 use
   serialize-javascript 7.1.4+ for serialization security fixes and compatible
   function serialization.
+- `css-what` 8.1.0 fixes selector escaping and stack exhaustion during parsing
+  and serialization. Cheerio Select, SVGO and both `css-select` versions still
+  request 6.x. Node 24 can load the ESM-only 8.x parser from these CommonJS
+  consumers. Before removing this override, check `npm ls css-what --all` and
+  run the compatibility tests without it to verify every path uses a fixed parser.
 - SockJS 0.3.24 uses UUID 11.1.1+, the patched CommonJS-capable release line.
   UUID 12+ removes CommonJS support and is not forced into this consumer.
 - WebSocket-driver uses the reviewed 0.8.3+ patch line to fix the published
