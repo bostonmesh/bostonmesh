@@ -13,6 +13,14 @@ Our broker also uploads eligible, cryptographically verified repeater, room serv
 
 Uploads are handled by our broker, so observers already connected to it can keep using the settings below without configuring a separate MeshCore.io uploader. This integration shares node advertisements, not all MQTT traffic or chat messages.
 
+## MeshMapper
+
+**For Greater Boston (`BOS`), upload to Boston MQTT using the `bostonmesh` preset.** MeshMapper subscribes to Boston MQTT, so a second connection using the `meshmapper` preset is optional.
+
+To verify delivery, open **Region → Observers** on the [Boston map](https://bos.meshmapper.net/) and check the last report for your observer under the green **MA** badge. Use `BOS` on your radio, not `MA`.
+
+MeshMapper has read-only access to uploads for the [21 Massachusetts IATA codes](#allowed-iata-codes), but [each region subscribes only to its own codes](https://wiki.meshmapper.net/mqtt-main/#common-observer-questions). Outside Greater Boston, check whether your region uses Boston MQTT before disabling direct uploads.
+
 ## Allowed IATA codes
 
 Our broker currently accepts observer uploads for **55 uploader/IATA codes**. The code is the `<IATA>` part of a topic such as `meshcore/<IATA>/<observer-id>/<message-type>`.
@@ -30,7 +38,7 @@ This is the broker's upload allowlist, not a list of active feeds or MeshCore RF
 
 Our recommended observer software is the dedicated **[MQTT Observer Firmware](https://observer.gessaman.com/)**, which includes the **`bostonmesh`** broker preset.
 
-For the step-by-step firmware setup, including uploading to both Boston MQTT and MeshMapper, use the **[Observer Firmware how-to](meshcore-letsmesh-observer.md)**.
+Follow the **[Observer Firmware how-to](meshcore-letsmesh-observer.md)** for setup, optional direct MeshMapper uploads, and New England Mesh Beacon polling.
 
 Other observer software is available for setups that use a separate host, companion firmware, or Home Assistant:
 
