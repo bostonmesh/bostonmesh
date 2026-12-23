@@ -1,0 +1,10 @@
+{
+  "name": "@bostonmesh/domutils-compat",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.cjs",
+  "dependencies": {
+    "domutils-patched": "npm:domutils@4.1.2",
+    "domhandler": "^5.0.3"
+  }
+}
